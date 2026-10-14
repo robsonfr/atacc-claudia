@@ -17,6 +17,13 @@ O código-fonte original se perdeu. Este repositório guarda os arquivos origina
 | `src/ourgame.c` | O código C reconstruído |
 | `tools/` | Scripts Python usados na análise |
 | `docs/sprites.png` | Os 5 sprites ampliados |
+| `msx/` | **Port para MSX 1**: cartucho `atacc.rom` e seu código-fonte (ver [`msx/README.md`](msx/README.md)) |
+
+## Port para MSX 1
+
+O diretório [`msx/`](msx/README.md) traz uma versão para MSX 1, em cartucho ROM de 32 KB, com as mesmas telas, regras e textos do original.
+
+![Telas do port para MSX](docs/msx-telas.png)
 
 ## O executável
 

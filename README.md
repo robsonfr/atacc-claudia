@@ -18,12 +18,19 @@ O código-fonte original se perdeu. Este repositório guarda os arquivos origina
 | `tools/` | Scripts Python usados na análise |
 | `docs/sprites.png` | Os 5 sprites ampliados |
 | `msx/` | **Port para MSX 1**: cartucho `atacc.rom` e seu código-fonte (ver [`msx/README.md`](msx/README.md)) |
+| `coco/` | **Port para TRS-80 Color / CP400**: disquete, fita e binário, com o código-fonte em assembly 6809 (ver [`coco/README.md`](coco/README.md)) |
 
 ## Port para MSX 1
 
 O diretório [`msx/`](msx/README.md) traz uma versão para MSX 1, em cartucho ROM de 32 KB, com as mesmas telas, regras e textos do original.
 
 ![Telas do port para MSX](docs/msx-telas.png)
+
+## Port para TRS-80 Color Computer
+
+O diretório [`coco/`](coco/README.md) traz uma versão em assembly 6809 para o CoCo 1/2 e os clones CP400 e CD-6809, em PMODE 4, distribuída em disquete (`atacc.dsk`), fita (`atacc.cas`/`atacc.wav`) e binário (`ATACC.BIN`).
+
+![Telas do port para TRS-80 Color](docs/coco-telas.png)
 
 ## O executável
 

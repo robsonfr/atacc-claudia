@@ -1,0 +1,80 @@
+# ATAC-C (1994)
+
+Jogo de nave para MS-DOS feito por **Robson dos Santos França, Ricardo S. Silva e Roger Alvarenga**, turma 2º O da área de PD, para os 30 anos da **ETE Lauro Gomes**.
+
+O código-fonte original se perdeu. Este repositório guarda os arquivos originais e um **código C reconstruído a partir do executável**.
+
+![Sprites do jogo](docs/sprites.png)
+
+*Nave, inimigo, Power Up (P), vida extra e bônus (B), decodificados de `ATAC-C.BMP`.*
+
+## Conteúdo
+
+| Caminho | O que é |
+|---|---|
+| `ourgame.zip` | O pacote original, como foi enviado |
+| `original/` | O conteúdo do zip: `OURGAME.EXE`, `ATAC-C.BMP`, o driver `CGA.BGI` e as fontes `.CHR` da Borland |
+| `src/ourgame.c` | O código C reconstruído |
+| `tools/` | Scripts Python usados na análise |
+| `docs/sprites.png` | Os 5 sprites ampliados |
+
+## O executável
+
+- MS-DOS, 16 bits, compilado com **Turbo C 2.0** no modelo **medium** (código far, dados near).
+- Os gráficos usam a BGI em **CGA 320×200 com 4 cores** (`initgraph` com `CGA`/`CGAC0`).
+- Usa ponto flutuante pela emulação do Turbo C, então não precisa de coprocessador. Deve rodar num PC XT com CGA.
+- O código do jogo ocupa cerca de 7,9 KB, divididos em 15 funções. O resto do EXE é biblioteca (BGI, stdio, emulador de ponto flutuante).
+- `ATAC-C.BMP` não é um BMP. São 5 blocos de `getimage()` de 16×16 pixels, cada um com 70 bytes.
+
+## Como o jogo funciona
+
+1. Carrega os desenhos, inicia o modo gráfico e mostra a abertura animada. A nave "escreve" ETE LAURO GOMES com o laser, depois vêm os créditos e o título.
+2. Mostra a tela de personagens, a escolha de velocidade (atraso de 60, 30 ou 10 ms) e de dificuldade, e as instruções.
+3. Laço principal:
+   - Um inimigo por vez desce oscilando em cosseno.
+   - Às vezes cai um item: **P** (+50 pontos e tiro duplo), **B** (+1000) ou **vida extra** (+500 e +3 vidas, máximo de 5).
+   - **SHIFT esquerdo/direito** move a nave e **ALT** atira. O teclado é lido direto da BIOS, em `0040:0017`.
+   - No modo difícil o inimigo também atira.
+   - O jogo acaba quando o indicador de vidas zera (Game Over) ou com 50 inimigos destruídos (Parabéns).
+4. O recorde começa em 5000, com as iniciais "ROB". Ele fica só na memória e não é gravado em disco.
+
+## Mapa das funções
+
+| EXE (seg. 0456h) | Nome na reconstrução | Função |
+|---|---|---|
+| 0006 | `main` | Carga, menus e laço do jogo |
+| 0BB9 | `personagens` | Tela "Personagens e valores" |
+| 0CDA | `centra` | Escreve texto centralizado |
+| 0D28 | `captura_textos` | Desenha e guarda os pixels dos textos da abertura |
+| 0E36 | `abertura` | Animação de abertura e créditos |
+| 12FF | `espera_tecla` | Espera uma tecla (Ctrl-C sai) |
+| 132B | `tela` | Moldura da área de jogo |
+| 1415 | `alvo` | Altura até onde o tiro sobe |
+| 153D | `laser` | Raio laser com detecção de colisão por `getpixel` |
+| 16EF | `continua` | Condição de parada do laser |
+| 171C | `explosao` | Explosão circular |
+| 1A34 | `tiro` | Disparo do jogador e o que ele acertou |
+| 1B84 | `instrucoes` | Tela de instruções |
+| 1D96 | `velocidade_jogo` | Menu de velocidade |
+| 1E41 | `escolhe_dificuldade` | Menu de dificuldade |
+
+## Peculiaridades encontradas no binário
+
+Todas foram mantidas e comentadas no código.
+
+- **`ATAC-C.BMP` é lido em modo texto.** O jogo chama `open()` sem `O_BINARY`, e o byte 91 do arquivo vale `1Ah` (Ctrl-Z). Em modo texto, o `read()` do Turbo C para nesse byte, então provavelmente só a nave e parte do inimigo são carregados. Os outros sprites ficariam zerados e invisíveis. Ainda não foi testado num DOS real ou emulado.
+- **Cor errada no fim de `explosao()`.** A mesma variável guarda a cor atual e serve de contador, então no fim `setcolor()` recebe 16 em vez da cor salva.
+- **O jogo não recomeça.** Ele mostra "Aperte qualquer tecla p/ recomecar...", mas o EXE apenas termina, sem `closegraph()`.
+- **O nome do recordista é lido com `printf("\x1b[18;20f")` e `gets()`.** A sequência ANSI só posiciona o cursor se o `ANSI.SYS` estiver carregado.
+
+## Compilar
+
+No Turbo C 2.0, rodando em DOS ou no DOSBox:
+
+```
+tcc -mm ourgame.c graphics.lib
+```
+
+Copie `CGA.BGI`, os arquivos `.CHR` e `ATAC-C.BMP` para o mesmo diretório do executável.
+
+O código reconstruído é **equivalente em lógica** ao original, mas ainda não foi recompilado no Turbo C para comparar byte a byte.

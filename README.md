@@ -54,30 +54,32 @@ O diretório [`coco/`](coco/README.md) traz uma versão em assembly 6809 para o 
 
 ## Mapa das funções
 
-| EXE (seg. 0456h) | Nome na reconstrução | Função |
+Os nomes de funções e variáveis seguem a engenharia reversa feita pelo Robson no IDA Pro Free.
+
+| EXE (seg. 0456h) | Nome no código | Função |
 |---|---|---|
 | 0006 | `main` | Carga, menus e laço do jogo |
-| 0BB9 | `personagens` | Tela "Personagens e valores" |
-| 0CDA | `centra` | Escreve texto centralizado |
-| 0D28 | `captura_textos` | Desenha e guarda os pixels dos textos da abertura |
-| 0E36 | `abertura` | Animação de abertura e créditos |
-| 12FF | `espera_tecla` | Espera uma tecla (Ctrl-C sai) |
-| 132B | `tela` | Moldura da área de jogo |
-| 1415 | `alvo` | Altura até onde o tiro sobe |
-| 153D | `laser` | Raio laser com detecção de colisão por `getpixel` |
-| 16EF | `continua` | Condição de parada do laser |
-| 171C | `explosao` | Explosão circular |
-| 1A34 | `tiro` | Disparo do jogador e o que ele acertou |
-| 1B84 | `instrucoes` | Tela de instruções |
-| 1D96 | `velocidade_jogo` | Menu de velocidade |
-| 1E41 | `escolhe_dificuldade` | Menu de dificuldade |
+| 0BB9 | `instructions` | Tela "Personagens e valores" |
+| 0CDA | `puttextcentered` | Escreve texto centralizado |
+| 0D28 | `intro` | Desenha e guarda os pixels dos textos da abertura |
+| 0E36 | `outro` | Animação de abertura e créditos |
+| 12FF | `wait_key` | Espera uma tecla (Ctrl-C sai) |
+| 132B | `hud` | Moldura da área de jogo |
+| 1415 | `check_collision` | Altura até onde o tiro sobe |
+| 153D | `draw_laser` | Raio laser com detecção de colisão por `getpixel` |
+| 16EF | `comp_cond` | Condição de parada do laser |
+| 171C | `circ_explosion` | Explosão circular |
+| 1A34 | `shoot` | Disparo do jogador e o que ele acertou |
+| 1B84 | `story` | Tela de instruções |
+| 1D96 | `speed` | Menu de velocidade |
+| 1E41 | `level` | Menu de dificuldade |
 
 ## Peculiaridades encontradas no binário
 
 Todas foram mantidas e comentadas no código.
 
 - **`ATAC-C.BMP` é lido em modo texto.** O jogo chama `open()` sem `O_BINARY`, e o byte 91 do arquivo vale `1Ah` (Ctrl-Z). Em modo texto, o `read()` do Turbo C para nesse byte, então provavelmente só a nave e parte do inimigo são carregados. Os outros sprites ficariam zerados e invisíveis. Ainda não foi testado num DOS real ou emulado.
-- **Cor errada no fim de `explosao()`.** A mesma variável guarda a cor atual e serve de contador, então no fim `setcolor()` recebe 16 em vez da cor salva.
+- **Cor errada no fim de `circ_explosion()`.** A mesma variável guarda a cor atual e serve de contador, então no fim `setcolor()` recebe 16 em vez da cor salva.
 - **O jogo não recomeça.** Ele mostra "Aperte qualquer tecla p/ recomecar...", mas o EXE apenas termina, sem `closegraph()`.
 - **O nome do recordista é lido com `printf("\x1b[18;20f")` e `gets()`.** A sequência ANSI só posiciona o cursor se o `ANSI.SYS` estiver carregado.
 

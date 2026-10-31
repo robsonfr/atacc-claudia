@@ -19,12 +19,19 @@ O código-fonte original se perdeu. Este repositório guarda os arquivos origina
 | `docs/sprites.png` | Os 5 sprites ampliados |
 | `msx/` | **Port para MSX 1**: cartucho `atacc.rom` e seu código-fonte (ver [`msx/README.md`](msx/README.md)) |
 | `coco/` | **Port para TRS-80 Color / CP400**: disquete, fita e binário, com o código-fonte em assembly 6809 (ver [`coco/README.md`](coco/README.md)) |
+| `android/` | **Versão para Android**: `atacc.apk` e o código em Java, feito a partir da versão DOS (ver [`android/README.md`](android/README.md)) |
 
 ## Port para MSX 1
 
 O diretório [`msx/`](msx/README.md) traz uma versão para MSX 1, em cartucho ROM de 32 KB, com as mesmas telas, regras e textos do original.
 
 ![Telas do port para MSX](docs/msx-telas.png)
+
+## Versão para Android
+
+O diretório [`android/`](android/README.md) traz o jogo para Android (4.3 ou mais novo). É o código do DOS traduzido para Java sobre uma emulação do BGI, usando as fontes, o driver e os sprites originais. As telas foram comparadas pixel a pixel com o `OURGAME.EXE` rodando no DOSBox.
+
+![Telas da versão Android](docs/android-telas.png)
 
 ## Port para TRS-80 Color Computer
 
@@ -78,7 +85,7 @@ Os nomes de funções e variáveis seguem a engenharia reversa feita pelo Robson
 
 Todas foram mantidas e comentadas no código.
 
-- **`ATAC-C.BMP` é lido em modo texto.** O jogo chama `open()` sem `O_BINARY`, e o byte 91 do arquivo vale `1Ah` (Ctrl-Z). Em modo texto, o `read()` do Turbo C para nesse byte, então provavelmente só a nave e parte do inimigo são carregados. Os outros sprites ficariam zerados e invisíveis. Ainda não foi testado num DOS real ou emulado.
+- **`ATAC-C.BMP` é lido em modo texto, mas sem efeito visível.** O jogo chama `open()` sem `O_BINARY`, e o byte 91 do arquivo vale `1Ah` (Ctrl-Z). Por isso o `read()` do Turbo C devolve 91 em vez de 350. Só que a leitura do DOS já colocou os 350 bytes no buffer e o jogo não usa o valor devolvido, então os cinco desenhos aparecem completos. Isso foi confirmado rodando o EXE no DOSBox; antes deste teste, o README dizia, por engano, que os sprites ficavam incompletos.
 - **Cor errada no fim de `circ_explosion()`.** A mesma variável guarda a cor atual e serve de contador, então no fim `setcolor()` recebe 16 em vez da cor salva.
 - **O jogo não recomeça.** Ele mostra "Aperte qualquer tecla p/ recomecar...", mas o EXE apenas termina, sem `closegraph()`.
 - **O nome do recordista é lido com `printf("\x1b[18;20f")` e `gets()`.** A sequência ANSI só posiciona o cursor se o `ANSI.SYS` estiver carregado.

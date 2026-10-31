@@ -46,7 +46,7 @@ O `gera_tabelas.py` lê os sprites originais em `../original/ATAC-C.BMP` e gera 
 | Bipes no PC speaker de 300 a 800 Hz | Mesmos bipes aleatórios no canal A do PSG. |
 | Ponto flutuante (posições, score, seno/cosseno) | Inteiros e tabelas pré-calculadas. |
 | Atrasos de 60/30/10 ms | 4/2/1 quadros de vídeo. |
-| Lê `ATAC-C.BMP` do disco (em modo texto, o que cortava o arquivo) | Os sprites vão dentro da ROM, completos. |
+| Lê `ATAC-C.BMP` do disco | Os sprites vão dentro da ROM. |
 | Termina depois de "Aperte qualquer tecla p/ recomecar..." | Volta para a escolha de velocidade, mantendo o recorde. |
 | Nome do recorde lido com `gets()` e ANSI | Até 3 letras digitadas na própria tela gráfica. |
 | `setcolor(16)` por engano no fim da explosão | Corrigido. |

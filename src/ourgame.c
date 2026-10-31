@@ -103,8 +103,9 @@ main()
 {
     printf("\n Aguarge o carregamento dos desenhos...");
     /* Abre em modo TEXTO (padrao do Turbo C). O byte 91 do arquivo vale 1Ah
-       (Ctrl-Z), e em modo texto read() para ali: so os primeiros 91 bytes
-       sao lidos. Com O_BINARY os 350 bytes seriam carregados. */
+       (Ctrl-Z), e em modo texto read() devolve 91; mas a leitura do DOS ja
+       pos os 350 bytes no buffer, e o valor devolvido nao e usado: os
+       desenhos ficam completos (confirmado rodando o EXE no DOSBox). */
     handle = open("ATAC-C.BMP", O_RDONLY);
     read(handle, buffer, 350);
     close(handle);

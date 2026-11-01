@@ -20,12 +20,19 @@ O código-fonte original se perdeu. Este repositório guarda os arquivos origina
 | `msx/` | **Port para MSX 1**: cartucho `atacc.rom` e seu código-fonte (ver [`msx/README.md`](msx/README.md)) |
 | `coco/` | **Port para TRS-80 Color / CP400**: disquete, fita e binário, com o código-fonte em assembly 6809 (ver [`coco/README.md`](coco/README.md)) |
 | `android/` | **Versão para Android**: `atacc.apk` e o código em Java, feito a partir da versão DOS (ver [`android/README.md`](android/README.md)) |
+| `zx/` | **Port para ZX Spectrum 128** (com AY): fita `atacc.tap`/`atacc.wav` e o código em C (ver [`zx/README.md`](zx/README.md)) |
 
 ## Port para MSX 1
 
 O diretório [`msx/`](msx/README.md) traz uma versão para MSX 1, em cartucho ROM de 32 KB, com as mesmas telas, regras e textos do original.
 
 ![Telas do port para MSX](docs/msx-telas.png)
+
+## Port para ZX Spectrum 128
+
+O diretório [`zx/`](zx/README.md) traz o jogo para o ZX Spectrum 128, com som no AY, em fita (`atacc.tap`/`atacc.wav`). Os objetos são desenhados em XOR, como no original, e pintam as células de cor por onde passam.
+
+![Telas do port para ZX Spectrum](docs/zx-telas.png)
 
 ## Versão para Android
 

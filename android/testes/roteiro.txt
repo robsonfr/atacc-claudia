@@ -1,0 +1,31 @@
+# Roteiro do teste no PC (make teste): passa pela abertura e pelos menus,
+# joga uma partida com o piloto automatico e confere recorde e recomeco.
+0.5   tela 00_modo_texto
+1     tecla ENTER
+10    tela 01_abertura
+200   tela 02_30anos
+201   tecla ENTER
+201.5 tela 03_creditos
+202   tecla ENTER
+202.5 tela 04_titulo
+203   tecla ENTER
+203.5 tela 05_personagens
+204   tecla ENTER
+204.5 tela 06_velocidade
+205   tecla 3
+206   tecla ENTER
+206.5 tela 07_dificuldade
+207   tecla 2
+207.5 tela 08_instrucoes
+208   tecla ENTER
+208.5 tela 09_jogo
+209   piloto on
+230   tela 10_jogo
+260   tela 11_jogo
+300   tela 12_jogo
+340   piloto off
+340   nome XYZ
+400   tela 13_fim
+401   tecla ENTER
+402   tela 14_recomeco
+403   fim

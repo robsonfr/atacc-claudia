@@ -1,0 +1,56 @@
+# 12. Som e música
+
+## O original
+
+O som vem só do **PC speaker**, em dois lugares:
+
+| Onde | Como |
+|---|---|
+| Laser (jogador, inimigo e abertura) | 2 bipes por pixel de altura: `sound(rand() % 500 + 300); delay(1); nosound();` |
+| Revelação do "30 anos" | 5 bipes por pixel, iguais aos do laser |
+
+Não há som na explosão, nos menus, no game over, nem música.
+
+## O chip do Master System: SN76489
+
+| Canal | Tipo | Uso proposto |
+|---|---|---|
+| 0 | Onda quadrada | **Bipes do jogo** (laser, revelação) |
+| 1 | Onda quadrada | Livre (música) |
+| 2 | Onda quadrada | Livre (música) |
+| 3 | Ruído (branco ou periódico) | Livre (música; talvez a explosão, ver doc 10) |
+
+### Bipes
+
+- Frequência: N = 3.579.545 / (32 × f). Para 300 a 799 Hz, N vai de 373 a 140 (10 bits, dentro do limite).
+- A frequência sorteada é a mesma do original: `rand() % 500 + 300`, com o mesmo gerador do Turbo C (doc 08).
+- Volume: no máximo durante 1 ms e depois mudo (no SN76489, volume 15 é mudo).
+- O PC speaker é uma onda quadrada pura, e o SN76489 também: **o timbre é o mesmo**. Só o volume é mais baixo que o do alto-falante do PC, que costumava ser estridente.
+
+## A sua música
+
+Você está compondo uma abertura chiptune inspirada no thrash metal e no grunge de 1994. Assim que estiver pronta, entra em todas as versões. O que vale saber já para o Master System:
+
+### O que o chip oferece
+
+- **3 vozes de onda quadrada**, sem controle de largura de pulso, com 16 volumes. Para um "riff", costuma-se usar uma voz no baixo e duas na guitarra (com oitavas ou power chords em duas vozes).
+- **Bateria no canal de ruído**: chimbal e caixa com o ruído branco, e bumbo com quedas rápidas de frequência num canal de tom ou com o ruído periódico.
+- **Distorção:** não há filtro nem distorção. A sensação de peso vem de arpejos rápidos, power chords e volume em "ataque".
+- **Chip FM (YM2413):** existe só no Master System japonês e no Mark III com a unidade FM. O Master System brasileiro, o americano e o europeu **não têm**. A proposta é fazer a música no PSG, que todos têm.
+
+### Formato e ferramenta
+
+- A **PSGlib** (parte do devkitSMS, domínio público) toca músicas convertidas de **VGM**, um registro das escritas no chip, gravado por trackers e emuladores.
+- Ferramentas que exportam VGM para o SN76489: **Furnace** (gratuito; também tem o AY dos ports de MSX e ZX, o que facilita compor uma vez e adaptar) e **DefleMask**.
+- O VGM vira o formato `.psg` com o `vgm2psg` da PSGlib, e entra na ROM.
+
+### Convivência com os bipes
+
+- **Proposta:** a música toca nas telas de **créditos, título e menus**, e para quando a abertura com laser começa ou quando o jogo começa. Os bipes são a "voz" do original e ficam no canal 0.
+- **Alternativa:** a música toca também durante a abertura, usando só os canais 1, 2 e ruído. O laser continua no canal 0, e a PSGlib tem uma função para "reservar" canais para efeitos.
+
+## Perguntas
+
+- **SOM1.** Em que ferramenta você está compondo (Furnace, DefleMask, outra)? Para qual chip?
+- **SOM2.** Em que telas a música deve tocar? Ela repete em laço?
+- **SOM3.** Manter os bipes iguais aos do PC (onda quadrada, 300–800 Hz, 1 ms)? A proposta é manter.

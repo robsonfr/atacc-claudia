@@ -21,6 +21,7 @@ O código-fonte original se perdeu. Este repositório guarda os arquivos origina
 | `coco/` | **Port para TRS-80 Color / CP400**: disquete, fita e binário, com o código-fonte em assembly 6809 (ver [`coco/README.md`](coco/README.md)) |
 | `android/` | **Versão para Android**: `atacc.apk` e o código em Java, feito a partir da versão DOS (ver [`android/README.md`](android/README.md)) |
 | `zx/` | **Port para ZX Spectrum 128** (com AY): fita `atacc.tap`/`atacc.wav` e o código em C (ver [`zx/README.md`](zx/README.md)) |
+| `sms/docs/` | **Port para Master System (em planejamento)**: documentação de projeto, antes do código (ver [`sms/docs/README.md`](sms/docs/README.md)) |
 
 ## Port para MSX 1
 

@@ -10,7 +10,7 @@ As respostas do Robson às perguntas dos documentos anteriores. Cada documento t
 | T1 | Telas cheias: fonte 6×8 (A) ou 8×8 em 32 colunas (B)? | **A** | [04](04-textos-e-fontes.md) |
 | T2 | Textos com ALT, SHIFT e "tecla" | **Adaptar ao joypad** (clareza). Textos propostos no doc 04 | [04](04-textos-e-fontes.md) |
 | T3 | 8×8 do BGI no HUD e 6×8 nas telas cheias? | **Sim** | [04](04-textos-e-fontes.md) |
-| H | Textos verticais do HUD | **H1**, com mockup antes. Mockups em [`mockups/`](mockups/), com a variante A recomendada | [07](07-tela-de-jogo.md) |
+| H | Textos verticais do HUD | **H1-A**: "ETE LAURO GOMES" embaixo e "30 anos" em cima (mockups em [`mockups/`](mockups/)) | [07](07-tela-de-jogo.md) |
 | H4 | Placar vazio até o primeiro ponto e "1 vida" no GAME OVER | **Manter** | [07](07-tela-de-jogo.md) |
 
 ## Abertura e menus
@@ -18,7 +18,7 @@ As respostas do Robson às perguntas dos documentos anteriores. Cada documento t
 | # | Pergunta | Decisão | Doc |
 |---|---|---|---|
 | A1 | Duração das revelações | **Como no ZX** (~13 s e ~12 s) | [05](05-abertura.md) |
-| A2 | Tela inicial imitando o DOS | **Sim**, com `C:\>ATAC-C.COM` digitado no prompt | [05](05-abertura.md) |
+| A2 | Tela inicial imitando o DOS | **Sim**, com `C:\>OURGAME.EXE` digitado no prompt | [05](05-abertura.md) |
 | A3 | Pular a abertura | **Sim, com o botão 2** (o 1 não pula) | [05](05-abertura.md) |
 | M1 | Menus com cursor | **Sim** | [06](06-menus.md) |
 | M2 | Direcional como "qualquer tecla" | **Não, só os botões** | [06](06-menus.md) |
@@ -59,18 +59,11 @@ As respostas do Robson às perguntas dos documentos anteriores. Cada documento t
 | K2 | Teste no aparelho | **Emuladores**; mais tarde, o Multicore 2 (FPGA) | [14](14-cartucho-e-ferramentas.md) |
 | K3 | devkitSMS ou rotinas próprias | **devkitSMS** | [14](14-cartucho-e-ferramentas.md) |
 
-## Ainda em aberto
+## Situação
 
-- **H1-A ou H1-B:** a ordem dos textos verticais (ver os mockups no doc 07). A recomendação é a A.
-- **A2:** `ATAC-C.COM` (como pedido) ou o nome histórico `OURGAME.EXE` no prompt.
+Implementado em `sms/` (ver [`../README.md`](../README.md)), com testes no MAME e no Mednafen. Fica para depois:
 
-## Próximos passos
-
-1. Scripts de dados (`gera_dados.py`): sprites, máscaras, telas e tabelas. A base já existe em `sms/ferramentas/bgi.py`, que desenha as fontes `.CHR` com escala livre e foi usada nos mockups.
-2. O jogo, em etapas testáveis:
-   1. HUD e sprites se movendo;
-   2. laser, colisão e explosão;
-   3. regras completas, fim de jogo e recorde;
-   4. menus;
-   5. abertura e tela do DOS.
-3. Testes nos emuladores, README e capturas, como nos outros ports.
+- a música do Robson (DefleMask → VGM → PSGlib) nos créditos, no título e nos menus (SOM1, SOM2);
+- o YM2413, se ele quiser;
+- a opção de menu para a ressemeadura (R2);
+- o teste no Multicore 2 (K2).

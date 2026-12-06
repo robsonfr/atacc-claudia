@@ -27,6 +27,11 @@ Não há som na explosão, nos menus, no game over, nem música.
 - Volume: no máximo durante 1 ms e depois mudo (no SN76489, volume 15 é mudo).
 - O PC speaker é uma onda quadrada pura, e o SN76489 também: **o timbre é o mesmo**. Só o volume é mais baixo que o do alto-falante do PC, que costumava ser estridente.
 
+**Na implementação:**
+- No PC, o resto do laço do laser é desprezível perto do `delay(1)`. No Z80, ele leva quase 1 ms sozinho. Por isso o bipe **não emudece** entre um pixel e outro: o tom só troca de frequência e fica soando, e quem chama emudece no fim do laser. Um atraso curto completa o 1 ms por bipe, e o ritmo fica o do PC.
+- Na abertura, o atraso é dispensado, como no ZX, para a duração ficar a decidida em A1.
+- A frequência é sorteada por um gerador rápido (xorshift de 16 bits) numa tabela de 256 passos entre 300 e 800 Hz. O `rand()` do Turbo C, com a multiplicação de 32 bits, deixava o laser duas vezes mais lento que no PC. Ele continua sendo usado nas regras (doc 08).
+
 ## A sua música
 
 Você está compondo uma abertura chiptune inspirada no thrash metal e no grunge de 1994. Assim que estiver pronta, entra em todas as versões. O que vale saber já para o Master System:

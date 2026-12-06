@@ -9,6 +9,8 @@ Esta pasta descreve, **antes de qualquer código**, como cada parte do ATAC-C (1
 
 As decisões já foram tomadas (doc 15), e os mockups estão em [`mockups/`](mockups/). Os scripts que desenham as fontes originais ficam em `../ferramentas/`.
 
+**O port já foi implementado** a partir destes documentos: ver [`../README.md`](../README.md). Onde a implementação precisou se afastar do que está aqui, o documento tem uma nota "Na implementação".
+
 ## Ordem de leitura
 
 | # | Documento | Assunto |

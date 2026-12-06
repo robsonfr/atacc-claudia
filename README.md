@@ -22,7 +22,7 @@ O código-fonte original se perdeu. Este repositório guarda os arquivos origina
 | `coco/` | **Port para TRS-80 Color / CP400**: disquete, fita e binário, com o código-fonte em assembly 6809 (ver [`coco/README.md`](coco/README.md)) |
 | `android/` | **Versão para Android**: `atacc.apk` e o código em Java, feito a partir da versão DOS (ver [`android/README.md`](android/README.md)) |
 | `zx/` | **Port para ZX Spectrum 128** (com AY): fita `atacc.tap`/`atacc.wav` e o código em C (ver [`zx/README.md`](zx/README.md)) |
-| `sms/docs/` | **Port para Master System (em planejamento)**: documentação de projeto, antes do código (ver [`sms/docs/README.md`](sms/docs/README.md)) |
+| `sms/` | **Port para Master System**: cartucho `atacc.sms` e o código em C, com a documentação de projeto em `sms/docs/` (ver [`sms/README.md`](sms/README.md)) |
 
 ## Port para MSX 1
 
@@ -35,6 +35,12 @@ O diretório [`msx/`](msx/README.md) traz uma versão para MSX 1, em cartucho RO
 O diretório [`zx/`](zx/README.md) traz o jogo para o ZX Spectrum 128, com som no AY, em fita (`atacc.tap`/`atacc.wav`). Os objetos são desenhados em XOR, como no original, e pintam as células de cor por onde passam.
 
 ![Telas do port para ZX Spectrum](docs/zx-telas.png)
+
+## Port para Master System
+
+O diretório [`sms/`](sms/README.md) traz o jogo para o Sega Master System, em cartucho (`atacc.sms`). As cores do CGA existem exatas na paleta do console, os objetos são sprites de hardware, e o laser e a explosão são desenhados pixel a pixel numa reserva de tiles. A abertura começa com uma imitação do prompt do DOS.
+
+![Telas do port para Master System](docs/sms-telas.png)
 
 ## Versão para Android
 

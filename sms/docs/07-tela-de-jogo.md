@@ -98,5 +98,5 @@ As mudanças no mapa de nomes ficam numa fila em RAM e são enviadas no VBlank.
   - `hud-original.png`: o `hud()` do DOS desenhado pelo script com as fontes `.CHR` originais (confere com as capturas do DOSBox), e uma cena de exemplo;
   - `hud-h1-a.png`: **"ETE LAURO GOMES" embaixo e "30 anos" em cima**. Como o texto vertical é lido de baixo para cima, a leitura fica na ordem certa ("ETE LAURO GOMES 30 anos"), como no original, em que o "ETE" começa embaixo;
   - `hud-h1-b.png`: a ordem inversa, como estava descrito acima.
-  - Nos dois, as letras têm metade do tamanho 1 do BGI na altura (cabem nos 16 pixels da faixa) e 9/20 no comprimento (os dois textos cabem nas 192 linhas). A recomendação é a **H1-A**.
+  - Nos dois, as letras têm metade do tamanho 1 do BGI na altura (cabem nos 16 pixels da faixa) e 9/20 no comprimento (os dois textos cabem nas 192 linhas). **Escolhida: H1-A.**
 - **H4: manter** o placar vazio até o primeiro ponto e o indicador com "1 vida" no GAME OVER.

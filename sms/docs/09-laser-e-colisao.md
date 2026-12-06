@@ -89,6 +89,8 @@ O tempo do tiro fica igual ao do PC, inclusive o "congelamento" de cerca de 0,3 
 - O tempo é dominado pelos bipes, como no original. O Z80 tem folga.
 - O `rand()` do Turbo C é chamado para cada pixel pintado (≈ 300 vezes num tiro duplo longo). Uma multiplicação de 32 bits no Z80 custa ~1.000 ciclos, então isso soma ~0,1 s por tiro, que cabe dentro do tempo dos bipes. Se for preciso, os bipes encurtam para compensar.
 
+**Na implementação:** a estimativa foi otimista. Em C, o `putpixel` e o `getpixel` custavam mais de 1.000 ciclos cada, e o laser ficava duas vezes mais lento que no PC. Foram reescritos em assembly. As cores dos pixels passaram a vir de um gerador rápido (doc 12), e o apagamento do raio reenvia cada tile uma vez só, em vez de uma linha por pixel. Com isso, cada bipe com seu pixel leva ~1 ms, como no PC.
+
 ## Decisões
 
 - **L1: manter tudo**: zona de acerto assimétrica do tiro duplo, tiro contínuo, "congelamento" de ~0,3 s por tiro e a folga de 8 pixels do tiro do inimigo.

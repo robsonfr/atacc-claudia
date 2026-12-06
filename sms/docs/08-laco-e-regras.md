@@ -83,6 +83,8 @@ O Master System não tem relógio. A proposta:
 - usar **o mesmo gerador do Turbo C** (as probabilidades e o "jeito" do acaso ficam iguais);
 - trocar `time(NULL)` por "segundos desde que o jogador apertou o primeiro botão" (quadros ÷ 60 ou ÷ 50), somados a uma semente tirada do tempo que ele levou para apertar. Isso preserva a curiosidade do mesmo segundo.
 
+**Na implementação:** o `rand()` do Turbo C é exato (conferido contra o Python) e decide tudo que é regra: a coluna do inimigo, os itens e os tiros do inimigo. A multiplicação de 32 bits é feita em assembly com tabelas (~900 ciclos). As cores aleatórias do laser e da explosão e as frequências dos bipes usam um gerador rápido à parte (doc 12), porque são só ruído visual e sonoro.
+
 O ZX usou o contador de quadros, que muda a cada 1/50 s, e a curiosidade se perdeu.
 
 ### Variáveis que o original nunca lê

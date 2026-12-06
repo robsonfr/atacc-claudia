@@ -95,11 +95,12 @@ Proposta: uma tela preta simples, com "ATAC-C" e "Aperte um botao para iniciar" 
 ## Decisões
 
 - **A1: duração como no ZX** (~13 s para o "ETE LAURO GOMES" e ~12 s para o "30 anos").
+  - **Na implementação**, medido no MAME: ~13 s na cena 1 (4,5 quadros por coluna) e ~13 s na cena 4 (3 quadros por coluna, com o "chuvisco" na coluna da frente e um bipe a cada 4 pixels).
 - **A3: o botão 2 pula a abertura**, indo direto para a tela de título. O botão 1 não pula, para evitar pulos acidentais.
-- **A2: tela inicial imitando o modo texto do DOS**, com o comando digitado no prompt:
+- **A2: tela inicial imitando o modo texto do DOS**, com o nome do executável original digitado no prompt:
 
   ```
-  C:\>ATAC-C.COM_
+  C:\>OURGAME.EXE_
 
    Aguarge o carregamento dos desenhos...
    Carregamento concluido
@@ -109,4 +110,4 @@ Proposta: uma tela preta simples, com "ATAC-C" e "Aperte um botao para iniciar" 
   - Fonte 6×8 em cinza (a cor do modo texto do PC; o índice 7 da paleta do fundo recebe o cinza AAAAAAh), com o cursor piscando.
   - Uma pequena animação: o prompt aparece, o comando é "digitado" letra a letra, e as mensagens surgem como no DOS. Ao apertar um botão, a abertura começa.
   - As mensagens são as do `printf` do original, inclusive o "Aguarge". Só a última foi adaptada ao joypad (T2).
-  - Observação: o executável original se chama `OURGAME.EXE`. O nome no prompt fica `ATAC-C.COM`, como você pediu; se preferir o nome histórico, é só trocar.
+  - O nome no prompt é o do executável original, `OURGAME.EXE`.

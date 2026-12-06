@@ -52,7 +52,9 @@ O `delay(1)` dos bipes é curto demais para quadros. Ele vira uma **espera calib
 - **Mega Drive** com o adaptador (Power Base Converter / Master System Converter da Tec Toy): o VDP do Mega Drive tem o modo 4. O port não usa nada que ele não tenha (nada de modos de 224/240 linhas nem do "zoom" de sprites), então deve funcionar. Vou testar no emulador.
 - **Game Gear:** tela de 160×144, e não está nos planos.
 
-## Perguntas
+## Decisões
 
-- **TEMPO1.** As velocidades em quadros (tabela acima) estão boas, ou você lembra do jogo mais rápido ou mais lento no PC da escola?
-- **TEMPO2.** Detectar 50/60 Hz e ajustar (recomendado), ou assumir 60 Hz?
+- **TEMPO1: sim**: 4, 2 e 1 quadros por passo.
+- **TEMPO2: assumir 60 Hz** por enquanto, sem detecção.
+  - Correção de sentido: num console PAL (50 Hz), com as mesmas contagens de quadros, o jogo roda **mais devagar**, a 50/60 ≈ 83% da velocidade (cerca de 17% mais lento), não mais rápido. A música da PSGlib também, se for tocada no VBlank.
+  - Os consoles brasileiros (PAL-M) e americanos são de 60 Hz e não são afetados. A detecção pode entrar depois, se você quiser atender os europeus.

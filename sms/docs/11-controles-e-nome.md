@@ -24,7 +24,7 @@ Detalhes:
 |---|---|
 | SHIFT esquerdo | **Direcional para a esquerda** |
 | SHIFT direito | **Direcional para a direita** |
-| ALT | **Botão 1** (ou **botão 2**: os dois atiram) |
+| ALT | **Botão 1** (o botão 2 não atira) |
 | Os dois SHIFTs = parado | Impossível na cruz do controle; equivale a soltar |
 
 - A leitura é a da porta DCh, uma vez por passo, como no PC.
@@ -50,7 +50,7 @@ Entre seu nome :  R O B
 
 | Comando | Efeito |
 |---|---|
-| Cima / baixo | Troca a letra da posição atual: A–Z, espaço, 0–9, ponto |
+| Cima / baixo | Troca a letra da posição atual: A–Z, espaço, 0–9, ponto, ! e @ |
 | Direita / botão 1 | Confirma a letra e vai para a próxima |
 | Esquerda / botão 2 | Volta uma posição |
 | Botão 1 na 3ª letra | Termina |
@@ -61,8 +61,8 @@ Entre seu nome :  R O B
 
 Os ports de MSX e ZX aceitam até 3 letras digitadas; aqui o efeito é o mesmo.
 
-## Perguntas
+## Decisões
 
-- **C1.** Os dois botões atiram (recomendado), ou só o botão 1?
-- **C2.** Incluir a pausa com o botão Pause (recomendado)?
-- **C3.** O seletor de letras assim está bom? Quer outro conjunto de caracteres (ex.: só A–Z)?
+- **C1: só o botão 1 atira.** O botão 2 não faz nada durante o jogo; na abertura, ele a pula (doc 05).
+- **C2: pausa** com o botão Pause do console.
+- **C3: seletor de letras** com A–Z, espaço, 0–9, ponto, **"!" e "@"**. Os dois existem na fonte 8×8 do BGI (o "!" e o "@" estão nos caracteres 21h e 40h).

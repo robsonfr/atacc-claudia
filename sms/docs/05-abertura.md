@@ -92,8 +92,21 @@ No Master System não há o que carregar, mas a pausa "Aperte qualquer tecla par
 
 Proposta: uma tela preta simples, com "ATAC-C" e "Aperte um botao para iniciar" na fonte 8×8 do BGI, imitando o modo texto do PC.
 
-## Perguntas
+## Decisões
 
-- **A1.** Duração da abertura: seguir o ZX (cerca de 13 s para o "ETE" e 12 s para o "30 anos") ou outro tempo?
-- **A2.** Manter a tela inicial imitando o modo texto do DOS ("Aguarde o carregamento..." e a espera por um botão)?
-- **A3.** Os botões devem **pular** a abertura (comum em consoles), ou ela roda inteira como no PC?
+- **A1: duração como no ZX** (~13 s para o "ETE LAURO GOMES" e ~12 s para o "30 anos").
+- **A3: o botão 2 pula a abertura**, indo direto para a tela de título. O botão 1 não pula, para evitar pulos acidentais.
+- **A2: tela inicial imitando o modo texto do DOS**, com o comando digitado no prompt:
+
+  ```
+  C:\>ATAC-C.COM_
+
+   Aguarge o carregamento dos desenhos...
+   Carregamento concluido
+   Aperte um botao para iniciar
+  ```
+
+  - Fonte 6×8 em cinza (a cor do modo texto do PC; o índice 7 da paleta do fundo recebe o cinza AAAAAAh), com o cursor piscando.
+  - Uma pequena animação: o prompt aparece, o comando é "digitado" letra a letra, e as mensagens surgem como no DOS. Ao apertar um botão, a abertura começa.
+  - As mensagens são as do `printf` do original, inclusive o "Aguarge". Só a última foi adaptada ao joypad (T2).
+  - Observação: o executável original se chama `OURGAME.EXE`. O nome no prompt fica `ATAC-C.COM`, como você pediu; se preferir o nome histórico, é só trocar.

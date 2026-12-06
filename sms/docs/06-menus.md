@@ -77,7 +77,7 @@ No Master System:
 - qualquer **botão** (1 ou 2) avança. O direcional não, para evitar avanços acidentais;
 - não há "sair do jogo": o equivalente é desligar ou apertar Reset (no Master System 1, o Reset reinicia o console).
 
-## Perguntas
+## Decisões
 
-- **M1.** Escolha de velocidade e dificuldade por cursor (recomendado), ou outra forma?
-- **M2.** O direcional também conta como "qualquer tecla", ou só os botões?
+- **M1: cursor** com cima/baixo e confirmação pelo botão 1.
+- **M2: só os botões** (1 ou 2) contam como "qualquer tecla". O direcional não avança as telas.

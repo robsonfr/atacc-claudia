@@ -93,7 +93,7 @@ O ZX usou o contador de quadros, que muda a cada 1/50 s, e a curiosidade se perd
 
 No fim da explosão, `setcolor()` recebe 16 em vez da cor salva (doc 10). No jogo, não há efeito visível: o laser salva e restaura a cor, e o placar define a cor antes de escrever. Como no port as cores não são "estado global", o bug simplesmente não existe.
 
-## Perguntas
+## Decisões
 
-- **R1.** Depois do fim de jogo, voltar à escolha de velocidade mantendo o recorde, como nos outros ports?
-- **R2.** Reproduzir a ressemeadura por segundo (inimigo repetido quando abatido rápido) ou usar acaso "contínuo" como no ZX?
+- **R1: sim.** Depois do fim de jogo, volta para a escolha de velocidade, mantendo o recorde.
+- **R2: sim**, para começar: o acaso é ressemeado com os "segundos" a cada inimigo, como o `srand(time(NULL))`. Mais tarde, pode entrar uma opção no menu para escolher entre esse comportamento e o acaso contínuo.

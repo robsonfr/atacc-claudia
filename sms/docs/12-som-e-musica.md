@@ -49,8 +49,9 @@ Você está compondo uma abertura chiptune inspirada no thrash metal e no grunge
 - **Proposta:** a música toca nas telas de **créditos, título e menus**, e para quando a abertura com laser começa ou quando o jogo começa. Os bipes são a "voz" do original e ficam no canal 0.
 - **Alternativa:** a música toca também durante a abertura, usando só os canais 1, 2 e ruído. O laser continua no canal 0, e a PSGlib tem uma função para "reservar" canais para efeitos.
 
-## Perguntas
+## Decisões
 
-- **SOM1.** Em que ferramenta você está compondo (Furnace, DefleMask, outra)? Para qual chip?
-- **SOM2.** Em que telas a música deve tocar? Ela repete em laço?
-- **SOM3.** Manter os bipes iguais aos do PC (onda quadrada, 300–800 Hz, 1 ms)? A proposta é manter.
+- **SOM1: DefleMask, exportando VGM**, primeiro para o SN76489. O caminho: VGM → `vgm2psg` (PSGlib) → `.psg` na ROM.
+  - **YM2413 (FM), se você fizer depois:** o jogo pode detectar a unidade FM (Master System japonês, Mark III com FM, e alguns consoles e flash carts modernos) e tocar a versão FM no lugar da PSG. A PSGlib não toca FM, então seria preciso um tocador de VGM para o YM2413 (existem alguns de domínio público na comunidade, e dá para escrever um simples). Fica para quando a versão FM existir.
+- **SOM2: créditos, título e menus.** A música para quando o jogo começa. Se a música terminar antes de o jogador avançar, ela recomeça (laço), a menos que você prefira outra coisa ao ouvir.
+- **SOM3: bipes iguais aos do PC.**

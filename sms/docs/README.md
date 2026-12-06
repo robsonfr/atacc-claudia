@@ -7,7 +7,7 @@ Esta pasta descreve, **antes de qualquer código**, como cada parte do ATAC-C (1
 3. a implementação proposta;
 4. as perguntas que ainda dependem da sua decisão.
 
-O código só será escrito depois da sua leitura e do seu OK.
+As decisões já foram tomadas (doc 15), e os mockups estão em [`mockups/`](mockups/). Os scripts que desenham as fontes originais ficam em `../ferramentas/`.
 
 ## Ordem de leitura
 
@@ -27,7 +27,7 @@ O código só será escrito depois da sua leitura e do seu OK.
 | 12 | [Som e música](12-som-e-musica.md) | Bipes do PC speaker no SN76489 e o plano para a sua música |
 | 13 | [Tempo e região](13-tempo-e-regiao.md) | 60 Hz (EUA, Japão, Brasil/Tec Toy) e 50 Hz (Europa) |
 | 14 | [Cartucho, ferramentas e testes](14-cartucho-e-ferramentas.md) | ROM, cabeçalho TMR SEGA, devkitSMS, emuladores, testes automáticos |
-| 15 | [Decisões pendentes](15-decisoes.md) | **Todas as perguntas para você, numa lista só** |
+| 15 | [Decisões](15-decisoes.md) | **As respostas a todas as perguntas, numa lista só** |
 
 ## Resumo da proposta
 

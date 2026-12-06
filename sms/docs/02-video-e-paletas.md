@@ -97,6 +97,6 @@ O programa só copia os dados para a VRAM ao mudar de tela. As telas animadas (a
 
 Todas ficam abaixo dos 448 tiles disponíveis.
 
-## Perguntas
+## Decisões
 
-- **V1.** Aceita que nave, inimigo e itens sejam sprites de hardware (coloridos e sem os "restos" do XOR, ver doc 03), em vez de imitar o XOR no fundo?
+- **S1 / V1: sprites de hardware**, com as cores originais e sem os restos do XOR.

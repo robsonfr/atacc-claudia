@@ -83,8 +83,8 @@ Como nos outros ports, em três níveis:
    - **comparação com o DOSBox:** as capturas do `OURGAME.EXE`, que já usei no port de Android, servem de referência para posições e cores (reduzidas para 256 colunas onde for o caso).
 3. **Console de verdade:** depende de você (ver pergunta abaixo). Nos outros ports, os testes reais foram feitos por você.
 
-## Perguntas
+## Decisões
 
-- **K1.** Cartucho de 128 KB (recomendado) ou 64 KB com compressão?
-- **K2.** Você tem um Master System e um cartucho flash (Everdrive, Master EverDrive, MasterGear…) para testar no aparelho? Qual modelo de console?
-- **K3.** Usar o devkitSMS (recomendado) ou escrever as rotinas de hardware do zero, como no ZX?
+- **K1: ROM de 128 KB**, sem compressão. Depois dos seus testes, decidimos se vale cortar ou comprimir (e você pode trazer algoritmos de compressão).
+- **K2:** os testes serão em emuladores. Mais adiante, o **Multicore 2** (FPGA do Victor Trucco) com o core de Master System é o mais próximo do aparelho real. Vou evitar recursos que um core de FPGA possa não ter (por exemplo, nada de depender de comportamentos não documentados do VDP).
+- **K3: devkitSMS.**

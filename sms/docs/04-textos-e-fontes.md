@@ -80,11 +80,21 @@ Alguns textos falam de teclas que o Master System não tem:
 
 Os ports de MSX e ZX mantiveram os textos originais, porque lá existem teclas. Aqui só há o joypad.
 
-## Perguntas
+## Decisões
 
-- **T1.** Telas cheias de texto: opção **A** (fonte 6×8, layout idêntico, recomendado) ou **B** (fonte 8×8 do BGI, texto quebrado em 32 colunas)?
-- **T2.** Os textos que citam ALT, SHIFT e "tecla" ficam como no original (fidelidade) ou são adaptados? Sugestão de adaptação:
-  - "Aperte <BOTAO 1> p/ atirar";
-  - "Utilize tambem o direcional para se mover";
-  - "Pressione um botao...".
-- **T3.** Usar a fonte 8×8 original do BGI no HUD e na área de jogo, e a 6×8 nas telas cheias, é aceitável? A alternativa é usar uma fonte só em tudo.
+- **T1: A.** As telas cheias usam a fonte 6×8, com o layout e as quebras de linha do original.
+- **T2: adaptar ao joypad**, priorizando a clareza. A proposta de textos, mantendo o comprimento das linhas para não mudar o layout:
+
+  | Original | Master System |
+  |---|---|
+  | " de longo alcance. Aperte <ALT> p/ " | " de longo alcance. Aperte <1> p/ " |
+  | "atirar. Utilize tambem as teclas" | "atirar. Utilize tambem o direcional" |
+  | "SHIFT para se mover.Se destruir o" | "para se mover. Se destruir o" |
+  | "Pressione qualquer tecla para comecar..." | "Pressione um botao para comecar..." |
+  | "Pressione uma tecla para seguir..." | "Pressione um botao para seguir..." |
+  | "Pressione qualquer tecla..." / "Pressione qualquer tecla" | "Pressione um botao..." / "Pressione um botao" |
+  | "Aperte qualquer tecla p/ recomecar..." | "Aperte um botao p/ recomecar..." |
+  | "Aperte qualquer tecla para iniciar" (tela do DOS) | "Aperte um botao para iniciar" |
+
+  "<1>" segue o estilo do "<ALT>" original e é o nome do botão impresso no controle do Master System (botões "1" e "2"). O resto do texto fica igual, inclusive os erros de digitação do original (como "Aguarge").
+- **T3: sim.** A fonte 8×8 original do BGI fica no HUD e na área de jogo, e a 6×8 nas telas cheias.

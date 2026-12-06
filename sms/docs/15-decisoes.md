@@ -1,72 +1,76 @@
-# 15. Decisões pendentes
+# 15. Decisões
 
-Todas as perguntas dos documentos anteriores, com a recomendação de cada uma. Basta responder pelo código (por exemplo, "T1: A; H: quero ver o mockup"). O que não for respondido segue a recomendação.
+As respostas do Robson às perguntas dos documentos anteriores. Cada documento tem, no fim, uma seção "Decisões" com os detalhes que resultaram delas.
 
 ## Gráficos
 
-| # | Pergunta | Recomendação | Doc |
+| # | Pergunta | Decisão | Doc |
 |---|---|---|---|
-| S1 | Nave, inimigo e itens como **sprites de hardware**, com as cores originais e sem os "restos" do XOR? Ou XOR em software no fundo? | Sprites | [03](03-sprites.md) |
-| T1 | Telas cheias de texto: **A** (fonte 6×8, layout idêntico ao PC) ou **B** (fonte 8×8 do BGI, texto quebrado em 32 colunas)? | A | [04](04-textos-e-fontes.md) |
-| T2 | Textos que citam ALT, SHIFT e "tecla": manter como no original ou adaptar ao joypad? | Sua escolha: fidelidade ou clareza | [04](04-textos-e-fontes.md) |
-| T3 | Fonte 8×8 original do BGI no HUD e na área de jogo, e 6×8 nas telas cheias? | Sim | [04](04-textos-e-fontes.md) |
-| H | Textos verticais do HUD: **H1** (os dois empilhados na faixa de 16 px), **H2** ("30 anos" na horizontal) ou **H3** (sem textos laterais)? | H1, e mostro um mockup antes, se quiser | [07](07-tela-de-jogo.md) |
-| H4 | Manter o placar vazio até o primeiro ponto e o indicador com "1 vida" no GAME OVER, como no original? | Manter | [07](07-tela-de-jogo.md) |
+| S1 | Sprites de hardware ou XOR em software? | **Sprites de hardware** | [03](03-sprites.md) |
+| T1 | Telas cheias: fonte 6×8 (A) ou 8×8 em 32 colunas (B)? | **A** | [04](04-textos-e-fontes.md) |
+| T2 | Textos com ALT, SHIFT e "tecla" | **Adaptar ao joypad** (clareza). Textos propostos no doc 04 | [04](04-textos-e-fontes.md) |
+| T3 | 8×8 do BGI no HUD e 6×8 nas telas cheias? | **Sim** | [04](04-textos-e-fontes.md) |
+| H | Textos verticais do HUD | **H1**, com mockup antes. Mockups em [`mockups/`](mockups/), com a variante A recomendada | [07](07-tela-de-jogo.md) |
+| H4 | Placar vazio até o primeiro ponto e "1 vida" no GAME OVER | **Manter** | [07](07-tela-de-jogo.md) |
 
 ## Abertura e menus
 
-| # | Pergunta | Recomendação | Doc |
+| # | Pergunta | Decisão | Doc |
 |---|---|---|---|
-| A1 | Duração das revelações: ~13 s ("ETE LAURO GOMES") e ~12 s ("30 anos"), como no ZX? | Sim | [05](05-abertura.md) |
-| A2 | Tela inicial imitando o modo texto do DOS ("Aguarde o carregamento...")? Ela também semeia o acaso | Sim | [05](05-abertura.md) |
-| A3 | Um botão pula a abertura? | Não, como no PC | [05](05-abertura.md) |
-| M1 | Velocidade e dificuldade escolhidas com cursor (cima/baixo + botão)? | Sim | [06](06-menus.md) |
-| M2 | O direcional também conta como "qualquer tecla"? | Não, só os botões | [06](06-menus.md) |
+| A1 | Duração das revelações | **Como no ZX** (~13 s e ~12 s) | [05](05-abertura.md) |
+| A2 | Tela inicial imitando o DOS | **Sim**, com `C:\>ATAC-C.COM` digitado no prompt | [05](05-abertura.md) |
+| A3 | Pular a abertura | **Sim, com o botão 2** (o 1 não pula) | [05](05-abertura.md) |
+| M1 | Menus com cursor | **Sim** | [06](06-menus.md) |
+| M2 | Direcional como "qualquer tecla" | **Não, só os botões** | [06](06-menus.md) |
 
 ## Jogo
 
-| # | Pergunta | Recomendação | Doc |
+| # | Pergunta | Decisão | Doc |
 |---|---|---|---|
-| R1 | Depois do fim de jogo, voltar à escolha de velocidade mantendo o recorde? | Sim, como nos outros ports | [08](08-laco-e-regras.md) |
-| R2 | Reproduzir a ressemeadura por segundo do `srand(time(NULL))` (inimigo repetido quando abatido rápido)? | Sim | [08](08-laco-e-regras.md) |
-| L1 | Manter os comportamentos do laser: zona de acerto assimétrica do tiro duplo, tiro contínuo, "congelamento" de ~0,3 s por tiro, tiro do inimigo com folga de 8 px | Manter tudo | [09](09-laser-e-colisao.md) |
-| E1 | Explosão de ~0,45 s? | Sim | [10](10-explosao.md) |
-| E2 | Explosão silenciosa (como no PC) ou com ruído? | Silenciosa | [10](10-explosao.md) |
-| TEMPO1 | Velocidades: 4/2/1 quadros a 60 Hz (3/2/1 a 50 Hz)? | Sim | [13](13-tempo-e-regiao.md) |
-| TEMPO2 | Detectar 50/60 Hz e ajustar? | Sim | [13](13-tempo-e-regiao.md) |
+| R1 | Recomeçar mantendo o recorde | **Sim** | [08](08-laco-e-regras.md) |
+| R2 | Ressemeadura por segundo | **Sim**; no futuro, talvez uma opção no menu | [08](08-laco-e-regras.md) |
+| L1 | Comportamentos do laser | **Manter tudo** | [09](09-laser-e-colisao.md) |
+| E1 | Explosão de ~0,45 s | **Sim** | [10](10-explosao.md) |
+| E2 | Som da explosão | **Com ruído**, desenho criativo descrito no doc 10 | [10](10-explosao.md) |
+| TEMPO1 | 4/2/1 quadros a 60 Hz | **Sim** | [13](13-tempo-e-regiao.md) |
+| TEMPO2 | Detectar 50/60 Hz | **Não por enquanto: assumir 60 Hz** (nos PAL, o jogo fica ~17% mais lento) | [13](13-tempo-e-regiao.md) |
 
 ## Controles
 
-| # | Pergunta | Recomendação | Doc |
+| # | Pergunta | Decisão | Doc |
 |---|---|---|---|
-| C1 | Os dois botões atiram? | Sim | [11](11-controles-e-nome.md) |
-| C2 | Pausa com o botão Pause do console? | Sim | [11](11-controles-e-nome.md) |
-| C3 | Seletor de letras (A–Z, espaço, 0–9, ponto) para o nome do recorde? | Sim | [11](11-controles-e-nome.md) |
+| C1 | Botões que atiram | **Só o botão 1** | [11](11-controles-e-nome.md) |
+| C2 | Pausa | **Sim** | [11](11-controles-e-nome.md) |
+| C3 | Seletor de letras | **Sim**, com "!" e "@" | [11](11-controles-e-nome.md) |
 
 ## Som
 
-| # | Pergunta | Recomendação | Doc |
+| # | Pergunta | Decisão | Doc |
 |---|---|---|---|
-| SOM1 | Em que ferramenta e para qual chip você está compondo a música? | Furnace, exportando VGM para o SN76489 e para o AY | [12](12-som-e-musica.md) |
-| SOM2 | Em que telas a música toca? Repete em laço? | Créditos, título e menus | [12](12-som-e-musica.md) |
-| SOM3 | Bipes iguais aos do PC (onda quadrada, 300–800 Hz, 1 ms)? | Sim | [12](12-som-e-musica.md) |
+| SOM1 | Ferramenta e chip | **DefleMask → VGM**, primeiro SN76489; talvez YM2413 depois | [12](12-som-e-musica.md) |
+| SOM2 | Onde a música toca | **Créditos, título e menus** | [12](12-som-e-musica.md) |
+| SOM3 | Bipes iguais aos do PC | **Sim** | [12](12-som-e-musica.md) |
 
 ## Cartucho e testes
 
-| # | Pergunta | Recomendação | Doc |
+| # | Pergunta | Decisão | Doc |
 |---|---|---|---|
-| K1 | ROM de 128 KB (com mapper) ou 64 KB comprimida? | 128 KB | [14](14-cartucho-e-ferramentas.md) |
-| K2 | Você tem um Master System e um cartucho flash para testar? Qual modelo? | — | [14](14-cartucho-e-ferramentas.md) |
-| K3 | Usar o devkitSMS (domínio público) ou rotinas próprias? | devkitSMS | [14](14-cartucho-e-ferramentas.md) |
+| K1 | Tamanho da ROM | **128 KB**; cortes ou compressão depois dos testes | [14](14-cartucho-e-ferramentas.md) |
+| K2 | Teste no aparelho | **Emuladores**; mais tarde, o Multicore 2 (FPGA) | [14](14-cartucho-e-ferramentas.md) |
+| K3 | devkitSMS ou rotinas próprias | **devkitSMS** | [14](14-cartucho-e-ferramentas.md) |
 
-## Próximos passos depois do seu OK
+## Ainda em aberto
 
-1. **Mockups** em 256×192 (HUD H1/H2, uma tela de texto com a fonte 6×8), se você quiser vê-los antes. São gerados pelos scripts de dados, sem código do console.
-2. Scripts de dados (`gera_dados.py`): sprites, máscaras, telas e tabelas.
-3. O jogo, em etapas testáveis:
+- **H1-A ou H1-B:** a ordem dos textos verticais (ver os mockups no doc 07). A recomendação é a A.
+- **A2:** `ATAC-C.COM` (como pedido) ou o nome histórico `OURGAME.EXE` no prompt.
+
+## Próximos passos
+
+1. Scripts de dados (`gera_dados.py`): sprites, máscaras, telas e tabelas. A base já existe em `sms/ferramentas/bgi.py`, que desenha as fontes `.CHR` com escala livre e foi usada nos mockups.
+2. O jogo, em etapas testáveis:
    1. HUD e sprites se movendo;
    2. laser, colisão e explosão;
    3. regras completas, fim de jogo e recorde;
    4. menus;
-   5. abertura.
-4. Testes nos emuladores, README e capturas, como nos outros ports.
+   5. abertura e tela do DOS.
+3. Testes nos emuladores, README e capturas, como nos outros ports.

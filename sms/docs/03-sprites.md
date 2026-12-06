@@ -74,6 +74,6 @@ Nessas telas, os desenhos não se movem:
 
 Por isso entram como **tiles do fundo**, pré-desenhados na imagem da tela (doc 06 e doc 07). Assim não gastam sprites nem esbarram no limite de 8 por linha: o indicador tem até 5 vidas lado a lado, o que daria 10 sprites.
 
-## Perguntas
+## Decisões
 
-- **S1.** Confirma sprites de hardware sem os restos do XOR (recomendado)? A alternativa é o XOR em software.
+- **S1: sprites de hardware**, sem os restos do XOR.

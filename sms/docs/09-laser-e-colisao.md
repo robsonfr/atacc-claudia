@@ -89,6 +89,6 @@ O tempo do tiro fica igual ao do PC, inclusive o "congelamento" de cerca de 0,3 
 - O tempo é dominado pelos bipes, como no original. O Z80 tem folga.
 - O `rand()` do Turbo C é chamado para cada pixel pintado (≈ 300 vezes num tiro duplo longo). Uma multiplicação de 32 bits no Z80 custa ~1.000 ciclos, então isso soma ~0,1 s por tiro, que cabe dentro do tempo dos bipes. Se for preciso, os bipes encurtam para compensar.
 
-## Perguntas
+## Decisões
 
-- **L1.** Manter os comportamentos 1 a 5 do original, inclusive a zona de acerto assimétrica do tiro duplo e o "congelamento" de cada tiro? A recomendação é manter tudo: é assim que o jogo de 1994 se joga.
+- **L1: manter tudo**: zona de acerto assimétrica do tiro duplo, tiro contínuo, "congelamento" de ~0,3 s por tiro e a folga de 8 pixels do tiro do inimigo.

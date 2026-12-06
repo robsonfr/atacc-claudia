@@ -65,7 +65,7 @@ A área de jogo começa 2 pixels antes do original (8 em vez de 10) para ficar a
 ### Textos verticais
 
 - **Problema:** no PC, os dois textos ocupam ~40 pixels de largura lado a lado. Aqui só há 16.
-- **Proposta (H1):** pré-desenhar os dois com as fontes originais (Triplex e Gothic), girados, com 16 pixels de "altura de letra", **um em cima do outro** na faixa direita: "ETE LAURO GOMES" na parte de cima e "30 anos" embaixo. É como o ZX fez, mas com as fontes da Borland em vez da 6×8.
+- **Proposta (H1):** pré-desenhar os dois com as fontes originais (Triplex e Gothic), girados, com 16 pixels de "altura de letra", **um em cima do outro** na faixa direita (ver as variantes A e B nas decisões, abaixo). É como o ZX fez, mas com as fontes da Borland em vez da 6×8.
 - **Alternativas:**
   - **H2:** só "ETE LAURO GOMES" na vertical, e "30 anos" na horizontal, embaixo, à direita das vidas.
   - **H3:** tirar os textos da lateral e alargar a área de jogo. Isso muda as coordenadas, e não é recomendado.
@@ -89,7 +89,14 @@ Em alguns televisores de tubo, as bordas da imagem ficam escondidas. Os textos d
 
 As mudanças no mapa de nomes ficam numa fila em RAM e são enviadas no VBlank.
 
-## Perguntas
+## Decisões
 
-- **H.** Textos verticais: H1 (os dois empilhados, recomendado), H2 ou H3? Quer ver o mockup antes de decidir?
-- **H4.** Manter o comportamento original do placar vazio até o primeiro ponto, e do indicador mostrando 1 vida no GAME OVER? A proposta é manter.
+- **H: H1**, com mockup antes do código. As imagens estão em [`mockups/`](mockups/):
+
+  ![Comparação do HUD](mockups/hud-comparacao.png)
+
+  - `hud-original.png`: o `hud()` do DOS desenhado pelo script com as fontes `.CHR` originais (confere com as capturas do DOSBox), e uma cena de exemplo;
+  - `hud-h1-a.png`: **"ETE LAURO GOMES" embaixo e "30 anos" em cima**. Como o texto vertical é lido de baixo para cima, a leitura fica na ordem certa ("ETE LAURO GOMES 30 anos"), como no original, em que o "ETE" começa embaixo;
+  - `hud-h1-b.png`: a ordem inversa, como estava descrito acima.
+  - Nos dois, as letras têm metade do tamanho 1 do BGI na altura (cabem nos 16 pixels da faixa) e 9/20 no comprimento (os dois textos cabem nas 192 linhas). A recomendação é a **H1-A**.
+- **H4: manter** o placar vazio até o primeiro ponto e o indicador com "1 vida" no GAME OVER.

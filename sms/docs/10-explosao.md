@@ -63,7 +63,17 @@ As 16 trocas de cor por tamanho viram 2, uma por quadro: trocar a paleta mais de
 
 O original não toca nada na explosão. O ZX acrescentou ruído. A proposta é ficar **em silêncio**, como no PC, a menos que você prefira usar o canal de ruído do PSG (doc 12).
 
-## Perguntas
+## Decisões
 
-- **E1.** Duração de ~0,45 s está boa?
-- **E2.** Explosão silenciosa como no PC, ou com o ruído do PSG?
+- **E1: ~0,45 s.**
+- **E2: explosão com ruído**, criada para o port (o PC não tinha som aqui). Proposta de desenho do som, usando o canal de ruído do SN76489 e o canal 2 como "controle de altura" do ruído (o registrador de ruído pode seguir a frequência do canal 2, que fica mudo):
+
+  | Fase da imagem | Som |
+  |---|---|
+  | Anel crescendo (9 quadros) | Ruído branco no volume máximo, com a altura **descendo** rápido (o canal 2 vai de agudo a grave): um "chiado" que vira estrondo |
+  | Quadrados piscando (18 quadros) | O ruído acompanha o piscar: forte nos quadros coloridos, quase mudo nos pretos, dando um **crepitar** sincronizado com a imagem. O volume geral cai a cada tamanho |
+  | Depois do último quadrado | **Ronco** de ~8 quadros em ruído periódico grave, sumindo aos poucos |
+
+  - A explosão da **nave** (atingida pelo inimigo, e na cena 3 da abertura) usa a mesma receita, uma oitava mais grave e com o ronco mais longo, para o jogador sentir a perda.
+  - Os bipes do laser continuam no canal 0, então tiro e explosão nunca disputam o mesmo canal. Durante o jogo não há música, e os canais 2 e 3 ficam livres.
+  - É fácil ajustar depois de ouvir no emulador: são tabelas de volume e altura por quadro.

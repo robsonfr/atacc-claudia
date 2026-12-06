@@ -3,7 +3,7 @@
 import sys
 from PIL import Image
 d=open(sys.argv[1],'rb').read()
-pal=[(0,0,0),(85,255,255),(255,85,255),(255,255,255)]
+pal=[(0,0,0),(85,255,85),(255,85,85),(255,255,85)]  # CGA paleta 0 alta intensidade (CGAC0)
 sp=[];i=0
 while i+4<=len(d):
     w=d[i]|d[i+1]<<8; h=d[i+2]|d[i+3]<<8; w+=1;h+=1

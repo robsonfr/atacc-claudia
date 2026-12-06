@@ -15,8 +15,9 @@ O código-fonte original se perdeu. Este repositório guarda os arquivos origina
 | `ourgame.zip` | O pacote original, como foi enviado |
 | `original/` | O conteúdo do zip: `OURGAME.EXE`, `ATAC-C.BMP`, o driver `CGA.BGI` e as fontes `.CHR` da Borland |
 | `src/ourgame.c` | O código C reconstruído |
-| `tools/` | Scripts Python usados na análise |
+| `tools/` | Scripts Python usados na análise (`extrai_sprites.py` gera os PNGs de `docs/sprites/`) |
 | `docs/sprites.png` | Os 5 sprites ampliados |
+| `docs/sprites/` | Os 5 sprites em PNG de 16×16, no tamanho e nas cores do original (fundo preto e, em `transparente/`, fundo transparente) |
 | `msx/` | **Port para MSX 1**: cartucho `atacc.rom` e seu código-fonte (ver [`msx/README.md`](msx/README.md)) |
 | `coco/` | **Port para TRS-80 Color / CP400**: disquete, fita e binário, com o código-fonte em assembly 6809 (ver [`coco/README.md`](coco/README.md)) |
 | `android/` | **Versão para Android**: `atacc.apk` e o código em Java, feito a partir da versão DOS (ver [`android/README.md`](android/README.md)) |

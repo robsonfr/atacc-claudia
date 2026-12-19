@@ -1,0 +1,22 @@
+# Environment variables (keep a sanitized template tracked)
+.env
+.env.*
+!.env.example
+
+# Private keys & certificates
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa
+id_ed25519
+id_ecdsa
+
+# Credentials, secrets & local configs
+*credentials*.json
+*service-account*.json
+*secret*
+secrets/
+*.local
